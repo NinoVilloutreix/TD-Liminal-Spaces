@@ -9,39 +9,60 @@
 </head>
 
 <body>
-  <a-scene background="color: #006293" fog="type: exponential; color: #006293; density: 0.1">
+  <a-scene background="color: #010B12" fog="type: exponential; color: #010B12; density: 0.1">
 
 
 
 
-    <a-entity position="7 0 3.5">
-      <a-box position="0 0.75 0" scale="1 1.5 1" color="#001B2D"></a-box>
-      <a-box position="0 2.5 0" scale="0.75 5 0.75" color="#001B2D"></a-box>
+    <a-entity position="4.25 0 2">
+      <a-box position="0 0.75 0" scale="0.3 1.5 0.3" color="#001B2D"></a-box>
+      <a-box position="0 2.5 0" scale="0.2 5 0.2" color="#001B2D"></a-box>
     </a-entity>
-    <a-entity position="-7 0 3.5">
-      <a-box position="0 0.75 0" scale="1 1.5 1" color="#001B2D"></a-box>
-      <a-box position="0 2.5 0" scale="0.75 5 0.75" color="#001B2D"></a-box>
+    <a-entity position="-4.25 0 2">
+      <a-box position="0 0.75 0" scale="0.3 1.5 0.3" color="#001B2D"></a-box>
+      <a-box position="0 2.5 0" scale="0.2 5 0.2" color="#001B2D"></a-box>
     </a-entity>
-    <a-entity position="-7 0 -3.5">
-      <a-box position="0 0.75 0" scale="1 1.5 1" color="#001B2D"></a-box>
-      <a-box position="0 2.5 0" scale="0.75 5 0.75" color="#001B2D"></a-box>
+    <a-entity position="-4.25 0 -2">
+      <a-box position="0 0.75 0" scale="0.3 1.5 0.3" color="#001B2D"></a-box>
+      <a-box position="0 2.5 0" scale="0.2 5 0.2" color="#001B2D"></a-box>
     </a-entity>
-    <a-entity position="7 0 -3.5">
-      <a-box position="0 0.75 0" scale="1 1.5 1" color="#001B2D"></a-box>
-      <a-box position="0 2.5 0" scale="0.75 5 0.75" color="#001B2D"></a-box>
+    <a-entity position="4.25 0 -2">
+      <a-box position="0 0.75 0" scale="0.3 1.5 0.3" color="#001B2D"></a-box>
+      <a-box position="0 2.5 0" scale="0.2 5 0.2" color="#001B2D"></a-box>
     </a-entity>
-    <a-box position="0 5 0" scale="15 0.5 8" color="#001B2D"></a-box>
+    <!-- TOIT -->
+    <a-box position="0 5 0" scale="9 0.5 5" color="#001B2D"></a-box>
+    <!-- Vitres -->
+    <a-box position="0 2.5 -2" scale="8.5 5 0.05" material="
+    shader: flat;
+    color: #006293;" opacity="0.3"></a-box>
+    <a-box position="4.25 2.5 0" scale="0.05 5 4.0" material="
+    shader: flat;
+    color: #006293;" opacity="0.3"></a-box>
+    <a-box position="-4.25 2.5 0" scale="0.05 5 4.0" material="
+    shader: flat;
+    color: #006293;" opacity="0.3"></a-box>
 <!-- PAS FINI -->
-    <a-entity position="-5 0 -2">
-      <a-light type="point" color="#F9020B" intensity="10" angle="90" penumbra="0.2" position="0 4.75 0" 
-        rotation="-90 0 0"></a-light>
+    <a-entity position="-3.5 0 1">
       <a-light type="spot" color="#F9020B" intensity="10" angle="90" penumbra="0.2" position="0 4.75 0"
         rotation="-90 0 0"></a-light>
-      <a-cone material="emissive: #F9020B; emissiveIntensity: 100" radius-bottom="1.5" color="#F9020B" radius-top="0.2"
-        scale="1 4.5 1" position="0 2.5 0" opacity="0.35"></a-cone>
-      <a-sphere position="0 4.75 0" scale="0.2 0.05 0.2"
-        material="emissive: #FFFFFF; emissivseIntensity: 100"></a-sphere>
+      <a-cone material="emissive: #F9020B; emissiveIntensity: 10" radius-bottom="1" color="#F9020B" radius-top="0.1"
+        scale="1 4.75 1" position="0 2.375 0" opacity="0.35"></a-cone>
+      <a-sphere position="0 4.75 0" scale="0.1 0.05 0.1"
+        material="emissive: #FFFFFF; emissiveIntensity: 100"></a-sphere>
+        
     </a-entity>
+    <a-entity position="3.5 0 1">
+      <a-light type="spot" color="#F9020B" intensity="10" angle="90" penumbra="0.2" position="0 4.75 0"
+        rotation="-90 0 0"></a-light>
+      <a-cone material="emissive: #F9020B; emissiveIntensity: 10" radius-bottom="1" color="#F9020B" radius-top="0.1"
+        scale="1 4.75 1" position="0 2.375 0" opacity="0.35"></a-cone>
+      <a-sphere position="0 4.75 0" scale="0.1 0.05 0.1"
+        material="emissive: #FFFFFF; emissiveIntensity: 100"></a-sphere>
+        
+    </a-entity>
+    
+    
 
 
 
