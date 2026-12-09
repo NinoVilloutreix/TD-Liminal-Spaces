@@ -9,8 +9,16 @@
 </head>
 
 <body>
-  <a-scene background="color: #010B12" fog="type: exponential; color: #010B12; density: 0.1">
+  <a-scene background="color: #010B12" fog="type: exponential; color: #010B12; density: 0.075">
 
+    <a-assets timeout="10000">
+      <a-asset-item id="bench-glb" src="models/Bench.glb"></a-asset-item>
+    </a-assets>v
+
+<!-- BENCHES -->
+    <a-entity position="0 -2.2 -1.2" rotation="0 -90 0" color="#010B12">
+      <a-gltf-model src="#bench-glb"></a-gltf-model>
+    </a-entity>
 
 
 
@@ -42,7 +50,7 @@
     <a-box position="-4.25 2.5 0" scale="0.05 5 4.0" material="
     shader: flat;
     color: #006293;" opacity="0.3"></a-box>
-<!-- PAS FINI -->
+    <!-- PAS FINI -->
     <a-entity position="-3.5 0 1">
       <a-light type="spot" color="#F9020B" intensity="10" angle="90" penumbra="0.2" position="0 4.75 0"
         rotation="-90 0 0"></a-light>
@@ -50,7 +58,7 @@
         scale="1 4.75 1" position="0 2.375 0" opacity="0.35"></a-cone>
       <a-sphere position="0 4.75 0" scale="0.1 0.05 0.1"
         material="emissive: #FFFFFF; emissiveIntensity: 100"></a-sphere>
-        
+
     </a-entity>
     <a-entity position="3.5 0 1">
       <a-light type="spot" color="#F9020B" intensity="10" angle="90" penumbra="0.2" position="0 4.75 0"
@@ -59,10 +67,10 @@
         scale="1 4.75 1" position="0 2.375 0" opacity="0.35"></a-cone>
       <a-sphere position="0 4.75 0" scale="0.1 0.05 0.1"
         material="emissive: #FFFFFF; emissiveIntensity: 100"></a-sphere>
-        
+
     </a-entity>
-    
-    
+
+
 
 
 
