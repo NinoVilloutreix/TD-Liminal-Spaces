@@ -24,17 +24,6 @@
     </a-assets>
 
 
-    <!-- <a-entity id="rig" position="0 0 2.5">
-      <a-entity id="tete" wasd-controls camera look-controls position="0 0.8 0"></a-entity>
-      <a-entity id="reticule" cursor="fuse: true; fuseTimeout: 1500" raycaster="objects: .target; far: 8"
-        position="0 0 -1" geometry="primitive: ring; radiusInner: 0.012; radiusOuter: 0.02"
-        material="shader: flat; color: #ffffff"></a-entity>
-    </a-entity> -->
-
-
-    <!-- <a-box id="cubeA" class="target" position="0 1.6 -3" material="shader: flat; color: #dff1ff"></a-box> -->
-
-
     <a-entity id="rig" position="0 0 2.5">
       <a-entity id="tete" camera wasd-controls look-controls position="0 1.2 0">
         <a-entity id="reticule" cursor="fuse: true; fuseTimeout: 1500" raycaster="objects: .target; far: 3"
@@ -45,7 +34,8 @@
       </a-entity>
     </a-entity>
 
-    <a-plane position="0 0 0" rotation="-90 0 0" scale="300 6" color="#000000"></a-plane>
+    <a-plane position="0 -0.2 5" rotation="-90 0 0" scale="300 6" color="#000000"></a-plane>
+    <a-box position="0 -0.1 0" scale="300 0.2 6" color="#000000"></a-box>
     <!-- ############# ABRIBUS ############# -->
     <a-entity>
       <!-- BENCHES -->
