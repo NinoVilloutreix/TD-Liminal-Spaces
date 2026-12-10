@@ -5,6 +5,18 @@ import "./style.css";
 const THREE = AFRAME.THREE; // à utiliser dans vos composants
 
 
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const target = document.querySelector("#target")
+  // target.addEventListener("click", function () { document.querySelector("#scene").setAttribute("fog",{density:0.0125}) })
+  target.addEventListener("click", function () { document.querySelector("#scene").emit("fogTransition") })
+
+
+})
+
+
+
 // placer dans main.js
 
 // Remplace la couleur de tous les matériaux d'un modèle glTF (silhouette monochrome)

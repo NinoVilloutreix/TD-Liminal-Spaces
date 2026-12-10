@@ -10,11 +10,11 @@
 
 <body>
   <div id="ecran-entree">
-    <p>METTEZ UN CASQUE AUDIO</p>
-    <button id="btn-entrer">ENTRER DANS LE LIEU</button>
+    <p>MISSION : RENTREZ CHEZ VOUS</p>
+    <button id="btn-entrer">L'ARRÊT DE BUS</button>
   </div>
-  <a-scene background="color: #010B12" fog="type: exponential; color: #010B12; density: 0.015">
-    <a-entity id="son-ambiance" sound="src: #ambiance; autoplay: false; loop: true; volume: 0.25; positional: false">
+  <a-scene id="scene" background="color: #010B12" fog="type: exponential; color: #010B12; density: 0.2" animation="property: fog.density; from: 0.2; to: 0.0125; dur: 2000;  autoplay: false; startEvents: fogTransition; easing: linear" >
+    <a-entity id="son-ambiance" sound="src: #ambiance; autoplay: false; loop: true; volume: 0.2; positional: false">
     </a-entity>
     <a-assets timeout="10000">
       <audio id="ambiance" src="/sounds/rain.mp3" preload="auto"></audio>
@@ -32,12 +32,12 @@
     </a-entity> -->
 
 
-    <a-box id="cube" class="target" position="0 1.6 -3" color="#f2754a" click="scale: 10 10 10"></a-box>
+    <!-- <a-box id="cubeA" class="target" position="0 1.6 -3" material="shader: flat; color: #dff1ff"></a-box> -->
 
 
     <a-entity id="rig" position="0 0 2.5">
       <a-entity id="tete" camera wasd-controls look-controls position="0 1.2 0">
-        <a-entity id="reticule" cursor="fuse: true; fuseTimeout: 1500" raycaster="objects: .target; far: 8"
+        <a-entity id="reticule" cursor="fuse: true; fuseTimeout: 1500" raycaster="objects: .target; far: 3"
           position="0 0 -1" geometry="primitive: ring; radiusInner: 0.012; radiusOuter: 0.02"
           material="shader: flat; color: #ffffff"
           animation__attente="property: scale; from: 1 1 1; to: 0.3 0.3 0.3; dur: 1500; easing: linear; startEvents: fusing; pauseEvents: mouseleave"
@@ -49,8 +49,8 @@
     <!-- ############# ABRIBUS ############# -->
     <a-entity>
       <!-- BENCHES -->
-      <a-entity scale="0.5 0.5 0.5" position="0 -1.1 -0.6" rotation="0 -90 0" color="#010B12">
-        <a-gltf-model tint="color: #010B12; flat: true; fog: true" src="#bench-glb"></a-gltf-model>
+      <a-entity  scale="0.5 0.5 0.5" position="0 -1.1 -0.6" rotation="0 -90 0" color="#010B12">
+        <a-gltf-model id="target" class="target" tint="color: #010B12; flat: true; fog: true" src="#bench-glb"></a-gltf-model>
       </a-entity>
 
       <a-entity position="2.125 0 1">
