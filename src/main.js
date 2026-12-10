@@ -37,3 +37,28 @@ AFRAME.registerComponent("tint", {
     });
   },
 });
+
+window.addEventListener("DOMContentLoaded", () => {
+  const ecran = document.getElementById("ecran-entree");
+  const bouton = document.getElementById("btn-entrer");
+
+  bouton.addEventListener("click", () => {
+    // Masquer l'écran d'accueil
+    ecran.style.opacity = "0";
+    setTimeout(() => ecran.remove(), 1000);
+
+    // Réveiller le contexte audio et lancer le son ambiant
+    const scene = document.querySelector("a-scene");
+
+    if (scene?.audioListener?.context?.state === "suspended") {
+      scene.audioListener.context.resume();
+    }
+
+    const ambiance = document.querySelector("#son-ambiance");
+    const son = ambiance?.components?.sound;
+
+    if (son) {
+      son.playSound();
+    }
+  });
+});
