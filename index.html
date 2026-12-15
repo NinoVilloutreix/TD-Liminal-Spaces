@@ -46,11 +46,12 @@
       <!-- BENCHES -->
       <a-entity scale="0.5 0.5 0.5" position="0 -1.1 0" rotation="0 -90 0" color="#010B12">
         <!-- Book (Blue) by Darwin Yamamoto [CC-BY] via Poly Pizza -->
-        <a-gltf-model tint="color: #010B12; fog: true" src="#bench-glb"></a-gltf-model>
+        <a-gltf-model src="#bench-glb"></a-gltf-model>
       </a-entity>
       <a-entity scale="0.5 0.5 0.5" position="0.3 0.5 0.1" rotation="90 45 0">
-        <a-gltf-model id="target" class="target" tint="color: #006293; fog: true"
-          sound="src: #eerie; autoplay: false; loop: false; positional: false; volume: 0.35" src="#book-glb"></a-gltf-model>
+        <a-gltf-model id="target" class="target"
+          sound="src: #eerie; autoplay: false; loop: false; positional: false; volume: 0.5"
+          src="#book-glb"></a-gltf-model>
       </a-entity>
     </a-entity>
 
@@ -81,28 +82,14 @@
     <a-box id="rGlass" position="2.125 1.25 0" scale="0.025 2.5 2.0" material="
     shader: flat; 
     color: #006293;" opacity="0.3"
-    sound="src: #air; autoplay: false; loop: false; positional: true; volume: 1; refDistance: 1"></a-box>
+      sound="src: #air; autoplay: false; loop: false; positional: true; volume: 2; refDistance: 1"></a-box>
     <a-box position="-2.125 1.25 0" scale="0.025 2.5 2.0" material="
     shader: flat;
     color: #006293;" opacity="0.3"></a-box>
 
     <!-- Lights -->
-    <a-entity position="-1.75 0 0.5">
-      <a-light type="spot" color="#F9020B" intensity="10" angle="90" penumbra="0.2" position="0 2.375 0"
-        rotation="-90 0 0" sound="src: #neon;
-         autoplay: true;
-         loop: true;
-         volume: 2;
-         positional: true;
-         distanceModel: inverse;
-         refDistance: 1;
-         maxDistance: 20">></a-light>
-      <a-cone material="emissive: #F9020B; emissiveIntensity: 10" radius-bottom="0.75" color="#F9020B" radius-top="0.1"
-        scale="0.5 2.375 0.5" position="0 1.1875 0" opacity="0.35"></a-cone>
-      <a-sphere position="0 2.375 0" scale="0.05 0.025 0.05"
-        material="emissive: #FFFFFF; emissiveIntensity: 100"></a-sphere>
-    </a-entity>
     <a-entity position="1.75 0 0.5">
+
       <a-light type="spot" color="#F9020B" intensity="10" angle="90" penumbra="0.2" position="0 2.375 0"
         rotation="-90 0 0" sound="src: #neon;
          autoplay: true;
@@ -111,14 +98,36 @@
          positional: true;
          distanceModel: inverse;
          refDistance: 1;
-         maxDistance: 20">></a-light>
-      <a-cone material="emissive: #F9020B; emissiveIntensity: 10" radius-bottom="0.75" color="#F9020B" radius-top="0.1"
-        scale="0.5 2.375 0.5" position="0 1.1875 0" opacity="0.35"></a-cone>
-      <a-sphere position="0 2.375 0" scale="0.05 0.025 0.05"
-        material="emissive: #FFFFFF; emissiveIntensity: 100"></a-sphere>
+         maxDistance: 20"></a-light>
+      <a-cone material="color: #F9020B; emissive: #F9020B; emissiveIntensity: 10; transparent: true; depthWrite: false"
+        radius-bottom="0.75" radius-top="0.1" scale="0.5 2.375 0.5" position="0 1.1875 0" opacity="0.35"></a-cone>
+      <a-cylinder position="0 0 0" scale="0.375 0.01 0.375"
+        material="color: #F9020B; emissive: #F9020B; emissiveIntensity: 2; opacity: 0.5; transparent: true">
+      </a-cylinder>
+      <a-cylinder position="0 2.375 0" scale="0.05 0.01 0.05"
+        material="emissive: #FFFFFF; emissiveIntensity: 100"></a-cylinder>
     </a-entity>
 
+    <a-entity position="-1.75 0 0.5">
+
+      <a-light type="spot" color="#F9020B" intensity="10" angle="90" penumbra="0.2" position="0 2.375 0"
+        rotation="-90 0 0" sound="src: #neon;
+         autoplay: true;
+         loop: true;
+         volume: 2;
+         positional: true;
+         distanceModel: inverse;
+         refDistance: 1;
+         maxDistance: 20"></a-light>
+      <a-cone material="color: #F9020B; emissive: #F9020B; emissiveIntensity: 10; transparent: true; depthWrite: false"
+        radius-bottom="0.75" radius-top="0.1" scale="0.5 2.375 0.5" position="0 1.1875 0" opacity="0.35"></a-cone>
+      <a-cylinder position="0 0 0" scale="0.375 0.01 0.375"
+        material="color: #F9020B; emissive: #F9020B; emissiveIntensity: 2; opacity: 0.5; transparent: true">
+      </a-cylinder>
+      <a-cylinder position="0 2.375 0" scale="0.05 0.01 0.05"
+        material="emissive: #FFFFFF; emissiveIntensity: 100"></a-cylinder>
     </a-entity>
+
 
 
     <!-- ############# ABRIBUS ############# -->
