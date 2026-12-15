@@ -22,6 +22,7 @@
       <audio id="neon" src="/sounds/neon.mp3" preload="auto"></audio>
       <audio id="eerie" src="/sounds/eerie.mp3" preload="auto"></audio>
       <audio id="resonant" src="/sounds/resonant.mp3" preload="auto"></audio>
+      <audio id="air" src="/sounds/air.mp3" preload="auto"></audio>
 
       <a-asset-item id="bench-glb" src="models/Bench.glb"></a-asset-item>
       <a-asset-item id="book-glb" src="models/Book.glb"></a-asset-item>
@@ -79,7 +80,8 @@
     color: #006293;" opacity="0.3"></a-box>
     <a-box id="rGlass" position="2.125 1.25 0" scale="0.025 2.5 2.0" material="
     shader: flat; 
-    color: #006293;" opacity="0.3" sound="src: #resonant; autoplay: false; loop: false; volume: 0.5"></a-box>
+    color: #006293;" opacity="0.3"
+    sound="src: #air; autoplay: false; loop: false; positional: true; volume: 1; refDistance: 1"></a-box>
     <a-box position="-2.125 1.25 0" scale="0.025 2.5 2.0" material="
     shader: flat;
     color: #006293;" opacity="0.3"></a-box>
