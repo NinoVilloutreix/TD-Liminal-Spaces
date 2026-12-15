@@ -13,7 +13,8 @@
     <p>Rentrez chez vous.</p>
     <button id="btn-entrer">L'ARRÊT DE BUS</button>
   </div>
-  <a-scene id="scene" background="color: #010B12" fog="type: exponential; color: #010B12; density: 0.2" animation="property: fog.density; from: 0.2; to: 0.0125; dur: 2000;  autoplay: false; startEvents: fogTransition; easing: linear" >
+  <a-scene id="scene" background="color: #010B12" fog="type: exponential; color: #010B12; density: 0.2"
+    animation="property: fog.density; from: 0.2; to: 0.0125; dur: 2000;  autoplay: false; startEvents: fogTransition; easing: linear">
     <a-entity id="son-ambiance" sound="src: #ambiance; autoplay: false; loop: true; volume: 0.2; positional: false">
     </a-entity>
     <a-assets timeout="10000">
@@ -21,12 +22,13 @@
       <audio id="neon" src="/sounds/neon.mp3" preload="auto"></audio>
 
       <a-asset-item id="bench-glb" src="models/Bench.glb"></a-asset-item>
+      <a-asset-item id="book-glb" src="models/Book.glb"></a-asset-item>
     </a-assets>
 
 
     <a-entity id="rig" position="0 0 2.5">
       <a-entity id="tete" camera wasd-controls look-controls position="0 1.2 0">
-        <a-entity id="reticule" cursor="fuse: true; fuseTimeout: 1500" raycaster="objects: .target; far: 3"
+        <a-entity id="reticule" cursor="fuse: true; fuseTimeout: 1500" raycaster="objects: .target; far: 1"
           position="0 0 -1" geometry="primitive: ring; radiusInner: 0.012; radiusOuter: 0.02"
           material="shader: flat; color: #ffffff"
           animation__attente="property: scale; from: 1 1 1; to: 0.3 0.3 0.3; dur: 1500; easing: linear; startEvents: fusing; pauseEvents: mouseleave"
@@ -37,47 +39,52 @@
     <a-plane position="0 -0.2 5" rotation="-90 0 0" scale="300 6" color="#000000"></a-plane>
     <a-box position="0 -0.1 0" scale="300 0.2 6" color="#000000"></a-box>
     <!-- ############# ABRIBUS ############# -->
-    <a-entity>
+    <a-entity position="0 0 -0.6">
       <!-- BENCHES -->
-      <a-entity  scale="0.5 0.5 0.5" position="0 -1.1 -0.6" rotation="0 -90 0" color="#010B12">
-        <a-gltf-model id="target" class="target" tint="color: #010B12; fog: true" src="#bench-glb"></a-gltf-model>
+      <a-entity scale="0.5 0.5 0.5" position="0 -1.1 0" rotation="0 -90 0" color="#010B12">
+        <!-- Book (Blue) by Darwin Yamamoto [CC-BY] via Poly Pizza -->
+        <a-gltf-model tint="color: #010B12; fog: true" src="#bench-glb"></a-gltf-model>
       </a-entity>
+      <a-entity scale="0.5 0.5 0.5" position="0.3 0.5 0.1" rotation="90 45 0">
+        <a-gltf-model id="target" class="target" tint="color: #006293; fog: true" src="#book-glb"></a-gltf-model>
+      </a-entity>
+    </a-entity>
 
-      <a-entity position="2.125 0 1">
-        <a-box position="0 0.375 0" scale="0.15 0.75 0.15" color="#001B2D"></a-box>
-        <a-box position="0 1.25 0" scale="0.1 2.5 0.1" color="#001B2D"></a-box>
-      </a-entity>
-      <a-entity position="-2.125 0 1">
-        <a-box position="0 0.375 0" scale="0.15 0.75 0.15" color="#001B2D"></a-box>
-        <a-box position="0 1.25 0" scale="0.1 2.5 0.1" color="#001B2D"></a-box>
-      </a-entity>
-      <a-entity position="2.125 0 -1">
-        <a-box position="0 0.375 0" scale="0.15 0.75 0.15" color="#001B2D"></a-box>
-        <a-box position="0 1.25 0" scale="0.1 2.5 0.1" color="#001B2D"></a-box>
-      </a-entity>
-      <a-entity position="-2.125 0 -1">
-        <a-box position="0 0.375 0" scale="0.15 0.75 0.15" color="#001B2D"></a-box>
-        <a-box position="0 1.25 0" scale="0.1 2.5 0.1" color="#001B2D"></a-box>
-      </a-entity>
+    <a-entity position="2.125 0 1">
+      <a-box position="0 0.375 0" scale="0.15 0.75 0.15" color="#001B2D"></a-box>
+      <a-box position="0 1.25 0" scale="0.1 2.5 0.1" color="#001B2D"></a-box>
+    </a-entity>
+    <a-entity position="-2.125 0 1">
+      <a-box position="0 0.375 0" scale="0.15 0.75 0.15" color="#001B2D"></a-box>
+      <a-box position="0 1.25 0" scale="0.1 2.5 0.1" color="#001B2D"></a-box>
+    </a-entity>
+    <a-entity position="2.125 0 -1">
+      <a-box position="0 0.375 0" scale="0.15 0.75 0.15" color="#001B2D"></a-box>
+      <a-box position="0 1.25 0" scale="0.1 2.5 0.1" color="#001B2D"></a-box>
+    </a-entity>
+    <a-entity position="-2.125 0 -1">
+      <a-box position="0 0.375 0" scale="0.15 0.75 0.15" color="#001B2D"></a-box>
+      <a-box position="0 1.25 0" scale="0.1 2.5 0.1" color="#001B2D"></a-box>
+    </a-entity>
 
-      <!-- TOIT -->
-      <a-box position="0 2.5 0" scale="4.5 0.25 2.5" color="#001B2D"></a-box>
+    <!-- TOIT -->
+    <a-box position="0 2.5 0" scale="4.5 0.25 2.5" color="#001B2D"></a-box>
 
-      <!-- Vitres -->
-      <a-box position="0 1.25 -1" scale="4.25 2.5 0.025" material="
+    <!-- Vitres -->
+    <a-box position="0 1.25 -1" scale="4.25 2.5 0.025" material="
     shader: flat;
     color: #006293;" opacity="0.3"></a-box>
-      <a-box position="2.125 1.25 0" scale="0.025 2.5 2.0" material="
+    <a-box position="2.125 1.25 0" scale="0.025 2.5 2.0" material="
     shader: flat;
     color: #006293;" opacity="0.3"></a-box>
-      <a-box position="-2.125 1.25 0" scale="0.025 2.5 2.0" material="
+    <a-box position="-2.125 1.25 0" scale="0.025 2.5 2.0" material="
     shader: flat;
     color: #006293;" opacity="0.3"></a-box>
 
-      <!-- Lights -->
-      <a-entity position="-1.75 0 0.5">
-        <a-light type="spot" color="#F9020B" intensity="10" angle="90" penumbra="0.2" position="0 2.375 0"
-          rotation="-90 0 0" sound="src: #neon;
+    <!-- Lights -->
+    <a-entity position="-1.75 0 0.5">
+      <a-light type="spot" color="#F9020B" intensity="10" angle="90" penumbra="0.2" position="0 2.375 0"
+        rotation="-90 0 0" sound="src: #neon;
          autoplay: true;
          loop: true;
          volume: 2;
@@ -85,14 +92,14 @@
          distanceModel: inverse;
          refDistance: 1;
          maxDistance: 20">></a-light>
-        <a-cone material="emissive: #F9020B; emissiveIntensity: 10" radius-bottom="0.75" color="#F9020B"
-          radius-top="0.1" scale="0.5 2.375 0.5" position="0 1.1875 0" opacity="0.35"></a-cone>
-        <a-sphere position="0 2.375 0" scale="0.05 0.025 0.05"
-          material="emissive: #FFFFFF; emissiveIntensity: 100"></a-sphere>
-      </a-entity>
-      <a-entity position="1.75 0 0.5">
-        <a-light type="spot" color="#F9020B" intensity="10" angle="90" penumbra="0.2" position="0 2.375 0"
-          rotation="-90 0 0" sound="src: #neon;
+      <a-cone material="emissive: #F9020B; emissiveIntensity: 10" radius-bottom="0.75" color="#F9020B" radius-top="0.1"
+        scale="0.5 2.375 0.5" position="0 1.1875 0" opacity="0.35"></a-cone>
+      <a-sphere position="0 2.375 0" scale="0.05 0.025 0.05"
+        material="emissive: #FFFFFF; emissiveIntensity: 100"></a-sphere>
+    </a-entity>
+    <a-entity position="1.75 0 0.5">
+      <a-light type="spot" color="#F9020B" intensity="10" angle="90" penumbra="0.2" position="0 2.375 0"
+        rotation="-90 0 0" sound="src: #neon;
          autoplay: true;
          loop: true;
          volume: 2;
@@ -100,11 +107,11 @@
          distanceModel: inverse;
          refDistance: 1;
          maxDistance: 20">></a-light>
-        <a-cone material="emissive: #F9020B; emissiveIntensity: 10" radius-bottom="0.75" color="#F9020B"
-          radius-top="0.1" scale="0.5 2.375 0.5" position="0 1.1875 0" opacity="0.35"></a-cone>
-        <a-sphere position="0 2.375 0" scale="0.05 0.025 0.05"
-          material="emissive: #FFFFFF; emissiveIntensity: 100"></a-sphere>
-      </a-entity>
+      <a-cone material="emissive: #F9020B; emissiveIntensity: 10" radius-bottom="0.75" color="#F9020B" radius-top="0.1"
+        scale="0.5 2.375 0.5" position="0 1.1875 0" opacity="0.35"></a-cone>
+      <a-sphere position="0 2.375 0" scale="0.05 0.025 0.05"
+        material="emissive: #FFFFFF; emissiveIntensity: 100"></a-sphere>
+    </a-entity>
 
     </a-entity>
 
