@@ -9,12 +9,17 @@ const THREE = AFRAME.THREE; // à utiliser dans vos composants
 document.addEventListener("DOMContentLoaded", function () {
 
   const target = document.querySelector("#target")
+  const rGlass = document.querySelector("#rGlass")
   let fogTransitionDone = false;
   // target.addEventListener("click", function () { document.querySelector("#scene").setAttribute("fog",{density:0.0125}) })
 target.addEventListener("click", () => {
     if (fogTransitionDone) return;
 
     document.querySelector("#scene").emit("fogTransition");
+    target.components.sound?.playSound();
+    rGlass.components.sound?.playSound();
+
+
     fogTransitionDone = true;
   });
 });
