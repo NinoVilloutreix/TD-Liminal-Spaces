@@ -44,11 +44,11 @@ AFRAME.registerComponent("abribus", {
       </a-entity>
       <a-box position="0 2.5 0" scale="4.5 0.25 2.5" color="#001B2D"></a-box>
       <a-box position="0 1.25 -1" scale="4.25 2.5 0.025"
-        material="shader: flat; color: #006293" opacity="0.3"></a-box>
+        material="shader: flat; color: #006293; opacity: 0.3; transparent: true"></a-box>
       <a-box position="2.125 1.25 0" scale="0.025 2.5 2"
-        material="shader: flat; color: #006293" opacity="0.3" ${glassAttrs}></a-box>
+        material="shader: flat; color: #006293; opacity: 0.3; transparent: true" ${glassAttrs}></a-box>
       <a-box position="-2.125 1.25 0" scale="0.025 2.5 2"
-        material="shader: flat; color: #006293" opacity="0.3"></a-box>
+        material="shader: flat; color: #006293; opacity: 0.3; transparent: true"></a-box>
       ${[-1.75, 1.75].map((x) => `
         <a-entity position="${x} 0 0.5">
           <a-light type="spot" color="#F9020B" intensity="10" angle="90" penumbra="0.2"
