@@ -2,6 +2,12 @@
 <html lang="fr">
 
 <head>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Khula:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>TD A-Frame</title>
@@ -10,8 +16,12 @@
 
 <body>
   <div id="ecran-entree">
-    <p>Rentrez chez vous.</p>
-    <button id="btn-entrer">L'ARRÊT DE BUS</button>
+    <ul class="doc">
+      <li class="doc__title">COMING HOME</li>
+      <li class="doc__desc">Une expérience liminale.</li>
+    </ul>
+
+    <button id="btn-entrer">Entrer dans l'espace.</button>
   </div>
   <a-scene id="scene" background="color: #010B12" fog="type: exponential; color: #010B12; density: 0.2"
     animation="property: fog.density; from: 0.2; to: 0.0125; dur: 4000; delay:100; autoplay: false; startEvents: fogTransition; easing: linear">
@@ -23,6 +33,7 @@
       <audio id="eerie" src="/sounds/eerie.mp3" preload="auto"></audio>
       <audio id="resonant" src="/sounds/resonant.mp3" preload="auto"></audio>
       <audio id="air" src="/sounds/air.mp3" preload="auto"></audio>
+      <audio id="rain_sheltered" src="/sounds/rain_sheltered.mp3" preload="auto"></audio>
 
       <a-asset-item id="bench-glb" src="models/Bench.glb"></a-asset-item>
       <a-asset-item id="book-glb" src="models/Book.glb"></a-asset-item>
@@ -73,7 +84,7 @@
     </a-entity>
 
     <!-- TOIT -->
-    <a-box position="0 2.5 0" scale="4.5 0.25 2.5" color="#001B2D"></a-box>
+    <a-box position="0 2.5 0" scale="4.5 0.25 2.5" color="#001B2D" sound="src: #rain_sheltered; autoplay: true; loop: true; positional: true; volume: 1; refDistance: 1"></a-box>
 
     <!-- Vitres -->
     <a-box position="0 1.25 -1" scale="4.25 2.5 0.025" material="
@@ -122,6 +133,26 @@
       <a-cone material="color: #F9020B; emissive: #F9020B; emissiveIntensity: 10; transparent: true; depthWrite: false"
         radius-bottom="0.75" radius-top="0.1" scale="0.5 2.375 0.5" position="0 1.1875 0" opacity="0.35"></a-cone>
       <a-cylinder position="0 0 0" scale="0.375 0.01 0.375"
+        material="color: #F9020B; emissive: #F9020B; emissiveIntensity: 2; opacity: 0.5; transparent: true">
+      </a-cylinder>
+      <a-cylinder position="0 2.375 0" scale="0.05 0.01 0.05"
+        material="emissive: #FFFFFF; emissiveIntensity: 100"></a-cylinder>
+    </a-entity>
+
+    <a-entity position="0 0 -0.75">
+
+      <a-light type="spot" color="#F9020B" intensity="10" angle="90" penumbra="0.2" position="0 2.375 0"
+        rotation="-90 0 0" sound="src: #neon;
+         autoplay: true;
+         loop: true;
+         volume: 2;
+         positional: true;
+         distanceModel: inverse;
+         refDistance: 1;
+         maxDistance: 20"></a-light>
+      <a-cone material="color: #F9020B; emissive: #F9020B; emissiveIntensity: 10; transparent: true; depthWrite: false"
+        radius-bottom="0.75" radius-top="0.05" scale="1 2.375 1" position="0 1.1875 0" opacity="0.35"></a-cone>
+      <a-cylinder position="0 0 0" scale="0.75 0.01 0.75"
         material="color: #F9020B; emissive: #F9020B; emissiveIntensity: 2; opacity: 0.5; transparent: true">
       </a-cylinder>
       <a-cylinder position="0 2.375 0" scale="0.05 0.01 0.05"

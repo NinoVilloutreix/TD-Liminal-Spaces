@@ -5,6 +5,17 @@ body {
   background: #7c92d1;
 }
 
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+
+li {
+    margin: 0;
+}
+
 #ecran-entree {
   position: fixed;
   inset: 0;
@@ -16,9 +27,12 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 5.5rem;
   transition: opacity 1s ease;
+  font-family: "Khula", sans-serif;
 }
+
+
 
 #btn-entrer {
   background: transparent;
@@ -27,4 +41,24 @@ body {
   padding: 0.8rem 1.6rem;
   font-family: inherit;
   cursor: pointer;
+}
+
+.doc{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+
+
+}
+.doc__title{
+  color: #F9020B;
+  font-size: 3rem;
+  text-transform: capitalize;
+  letter-spacing: 60px;
+  font-weight: bold;
+}
+
+.doc__desc{
+  font-size: 1rem;
 }
